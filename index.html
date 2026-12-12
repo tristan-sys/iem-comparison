@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IEM comparison for music</title>
+<meta name="claude:search" content="A buying guide that compares 31 wired in-ear monitors (IEMs, in-ear headphones, earphones) for music, from about €19 to €104. Put one pair in the left ear and one in the right to see their measured sound overlap in blue and red, filter the full list by price and sound, and build a kit with a USB-C adapter or DAC/amp, ear tips and a case with a running total.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700&family=Funnel+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191a1e);--ink:light-dark(#000,#f5f5f6);--dim:light-dark(#54555b,#b2b4bc);--line:light-dark(#dadadd,#383a42);--soft:light-dark(#f3f3f4,#24262c);--l:light-dark(#1f4fe0,#6f95ff);--r:light-dark(#d6322b,#f0655c);--lf:light-dark(#1f4fe0,#1a43c2);--rf:light-dark(#d6322b,#b52a24);--show:"Funnel Display",system-ui,sans-serif}
+:root{--blend:multiply}@media(prefers-color-scheme:dark){:root{--blend:screen}}
+:root[data-theme=light]{color-scheme:light;--blend:multiply}:root[data-theme=dark]{color-scheme:dark;--blend:screen}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Funnel Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3,.num{font-family:var(--show);line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(30px,3.5vw,50px);font-weight:700;letter-spacing:-.015em}
+h2{font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:700}
+.num{font-weight:700;font-variant-numeric:tabular-nums}
+.dim{color:var(--dim)}a{color:inherit;text-underline-offset:3px}
+img{display:block;max-width:100%;height:auto;background:#fff}
+button,select{font:inherit;font-size:16px;color:inherit}
+button,.btn{min-height:44px;padding:9px 16px;border:1.5px solid currentColor;border-radius:10px;background:none;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;line-height:1.2}
+select{min-height:46px;width:100%;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.band{padding:clamp(40px,6vw,84px) max(16px,calc((100vw - 1240px)/2))}
+
+/* First screen: one pair in each ear */
+#top{display:grid;grid-template:"left head right" auto "left plot right" 1fr/minmax(240px,21vw) minmax(0,1fr) minmax(240px,21vw)}
+#head{grid-area:head;padding:20px clamp(16px,2.6vw,40px) 0}
+nav{display:flex;flex-wrap:wrap;gap:2px 20px;margin-bottom:clamp(18px,3vw,38px)}
+nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+#head p{margin-top:14px;max-width:64ch}
+.ear{color:#fff;padding:20px clamp(12px,1.6vw,26px) 24px;display:flex;flex-direction:column;gap:14px}
+.ear :focus-visible{outline-color:#fff}
+#earL{grid-area:left;background:var(--lf)}#earR{grid-area:right;background:var(--rf)}
+.ear label{font:700 clamp(20px,1.8vw,26px)/1.1 var(--show);display:grid;gap:10px}
+.ear select{background:#fff;color:#000;border-color:#fff;color-scheme:light}
+/* Photo mask in the outline of a custom in-ear shell */
+.shell{aspect-ratio:1;object-fit:contain;width:100%;max-width:270px;margin:auto;padding:13%;background:#fff;border-radius:61% 39% 47% 53%/46% 58% 42% 54%}
+#earR .shell{border-radius:39% 61% 53% 47%/58% 46% 54% 42%}
+.facts{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}
+.facts .num{font-size:clamp(27px,2.7vw,40px);display:block}
+.ear .btn{background:#fff;color:#000;border-color:#fff}.ear button{border-color:#fff}
+#plot{grid-area:plot;padding:18px clamp(16px,2.6vw,40px) 24px;display:flex;flex-direction:column}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600}
+.key span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:8px;vertical-align:-1px;background:var(--c)}
+#chartbox{position:relative;flex:1;min-height:clamp(250px,32vw,390px)}
+#chart{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:pan-y}
+#chart text{font:14px "Funnel Sans",system-ui,sans-serif;fill:var(--dim)}
+#tip{position:absolute;top:0;padding:8px 12px;background:var(--ink);color:var(--bg);border-radius:10px;font-size:14px;line-height:1.4;pointer-events:none;white-space:nowrap}
+#verdict{margin-top:10px;font-weight:600;min-height:3em}
+.mixL,.mixR{mix-blend-mode:var(--blend)}
+
+/* Side by side */
+#versus{padding-top:clamp(30px,4vw,56px)}
+.vs{display:grid;grid-template-columns:150px 1fr 1fr;gap:0 clamp(14px,3vw,44px);padding:13px 0;border-top:1px solid var(--line)}
+.vs dt{font-weight:600}.vs.names{border:0;padding-top:24px;font:700 21px/1.2 var(--show)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 4.6em;gap:12px;align-items:center}
+.bar i{height:14px;border-radius:0 4px 4px 0;background:var(--c)}
+
+/* Short answers */
+#picks{background:var(--soft)}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3.4vw,46px) clamp(20px,3vw,44px);margin-top:30px}
+.picks li{display:grid;grid-template-columns:112px 1fr;gap:4px 16px;align-content:start}
+.picks img{grid-row:span 4;width:112px;border-radius:61% 39% 47% 53%/46% 58% 42% 54%;padding:11px}
+.picks button{justify-self:start;margin-top:8px}
+
+/* Full list */
+.tools{display:flex;flex-wrap:wrap;gap:14px 22px;margin:24px 0 8px;align-items:end}
+.tools fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.tools legend,.tools label{font-weight:600;padding:0 0 6px}
+.tools button{border-color:var(--line);padding-inline:13px}.tools label{width:176px}.tools select{margin-top:6px}
+[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.row{display:grid;grid-template-columns:96px minmax(0,1.15fr) 150px 92px minmax(0,1.7fr) 172px;gap:8px clamp(12px,1.8vw,26px);align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.row img{width:96px;border-radius:12px}
+.row .price{font-size:24px}.row .score{font-size:30px}
+.row svg{width:100%;height:80px;display:block;overflow:visible}
+.row p+p{margin-top:4px}
+.ears{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ears a{grid-column:1/-1}
+.ears button{padding-inline:6px}
+.ears .L{color:var(--l)}.ears .R{color:var(--r)}
+.ears .L[aria-pressed=true]{background:var(--lf)!important;border-color:var(--lf)!important;color:#fff!important}
+.ears .R[aria-pressed=true]{background:var(--rf)!important;border-color:var(--rf)!important;color:#fff!important}
+small{font-size:14px;line-height:1.35;display:block}
+
+/* Kit */
+#kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,36vw);border-top:1px solid var(--line)}
+#opts{padding:clamp(36px,5vw,72px) clamp(16px,4vw,56px) clamp(36px,5vw,72px) max(16px,calc((100vw - 1240px)/2))}
+#opts fieldset{border:0;padding:0;margin:34px 0 0}
+#opts legend{font:700 22px/1.15 var(--show);padding:0}
+#opts fieldset>p{margin:6px 0 8px;max-width:66ch}
+.opt{display:grid;grid-template-columns:24px 64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.opt input{width:22px;height:22px;margin:0;accent-color:var(--l)}
+.opt img{width:64px;border-radius:10px}.opt .num{font-size:19px}
+.opt b{font-weight:600}
+#bill{background:var(--lf);color:#fff;padding:clamp(36px,5vw,72px) max(16px,calc((100vw - 1240px)/2)) 40px clamp(18px,3vw,44px)}
+#bill>div{position:sticky;top:28px}
+#bill select{background:#fff;color:#000;border-color:#fff;color-scheme:light;margin-top:6px}
+#bill label{font-weight:600;display:block;margin-top:18px}
+#bill li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid #ffffff59}
+#sum{font-size:clamp(46px,5.4vw,76px);margin:18px 0 4px}
+#bill button{background:#fff;color:#000;border-color:#fff;margin-top:18px}
+#bill :focus-visible{outline-color:#fff}
+
+/* Notes */
+#notes div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,5vw,72px);margin-top:28px}
+#notes p{margin-top:6px;max-width:66ch}
+footer{background:var(--rf);color:#fff}footer p{max-width:80ch}footer p+p{margin-top:8px}
+
+@media(max-width:1080px){.row{grid-template-columns:96px minmax(0,1fr) 92px 172px}.row .shape{display:none}.row .words{grid-column:2/-1;grid-row:2}.picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){#top{grid-template:"head head" auto "left right" auto "plot plot" auto/minmax(0,1fr) minmax(0,1fr)}#head{padding-bottom:22px}#chartbox{flex:none;height:290px}.shell{max-width:210px}#kit{grid-template-columns:minmax(0,1fr)}#opts{padding-right:16px}#bill{padding-inline:16px}}
+@media(max-width:620px){nav{gap:0 16px}.vs{grid-template-columns:1fr 1fr}.vs dt{grid-column:1/-1;margin-bottom:4px}.vs.names dt{display:none}.bar{grid-template-columns:minmax(0,1fr);gap:4px}
+.picks,#notes div{grid-template-columns:minmax(0,1fr)}.picks li{grid-template-columns:92px 1fr}.picks img{width:92px;padding:9px}
+.row{grid-template-columns:72px minmax(0,1fr) 76px}.row img{width:72px}.row .score{font-size:25px}.row .words,.row .ears{grid-column:1/-1;grid-row:auto}.row .ears{grid-template-columns:1fr 1fr 1.4fr}.ears a{grid-column:auto}
+.opt{grid-template-columns:24px 52px minmax(0,1fr) auto;gap:10px}.opt img{width:52px}.ear .btn,.ear button{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div id="head">
+    <nav aria-label="Sections"><a href="#picks">Short answers</a><a href="#all">All 31 pairs</a><a href="#kit">Build a kit</a><a href="#notes">How to read this</a></nav>
+    <h1>The €50 Juzear Nimbus reviews as well as pairs at twice the price</h1>
+    <p>31 wired IEMs for music, from €19 to €104, compared by measured sound and review scores. Choose one for each ear to see where they differ.</p>
+  </div>
+  <section class="ear" id="earL" aria-label="Left ear"></section>
+  <section class="ear" id="earR" aria-label="Right ear"></section>
+  <section id="plot" aria-label="Sound comparison">
+    <p class="key" id="key"></p>
+    <div id="chartbox"><svg id="chart" role="img" aria-labelledby="verdict"></svg><div id="tip" hidden></div></div>
+    <p id="verdict" aria-live="polite"></p>
+  </section>
+</header>
+
+<main>
+<section class="band" id="versus"><h2>Side by side</h2><dl id="vs"></dl></section>
+
+<section class="band" id="picks"><h2>Short answers</h2><ul class="picks" id="picklist"></ul></section>
+
+<section class="band" id="all">
+  <h2>All 31 pairs</h2>
+  <div class="tools">
+    <fieldset id="band"><legend>Price</legend></fieldset>
+    <fieldset id="sound"><legend>Sound</legend></fieldset>
+    <label for="sort">Sort by<select id="sort"><option value="score">Best reviewed</option><option value="price">Cheapest</option><option value="bass">Most bass</option><option value="calm">Calmest treble</option></select></label>
+  </div>
+  <p id="count" class="dim" aria-live="polite"></p>
+  <ul id="list"></ul>
+</section>
+
+<section id="kit">
+  <div id="opts"><h2>Build a kit</h2>
+    <p style="margin-top:12px;max-width:66ch">Every pair here has a 3.5 mm plug. If your phone or laptop only has USB-C, one adapter does it all: the converter, the DAC and the amp are in the same small dongle.</p>
+    <div id="groups"></div>
+  </div>
+  <aside id="bill" aria-label="Your kit"><div>
+    <h2>Your kit</h2>
+    <label for="kitpair">IEMs</label><select id="kitpair"></select>
+    <p class="num" id="sum" aria-live="polite"></p><p id="ship"></p>
+    <ul id="lines" style="margin-top:18px"></ul>
+    <button id="copy" type="button">Copy list with links</button>
+  </div></aside>
+</section>
+
+<section class="band" id="notes"><h2>How to read this</h2><div>
+  <section><h3>Review score</h3><p>The average of the expert reviews collected by <a href="https://www.iemranking.com/" target="_blank" rel="noopener">IEMRanking</a>, out of 10. These reviewers mark hard: 6.1 is the best here, and a gap of a few tenths means little. Pairs with only four or five reviews are less certain.</p></section>
+  <section><h3>Sound shapes</h3><p>Real measurements, not impressions. The middle line is a neutral reference (JM-1 with a 10 dB tilt). Above it is louder than neutral, below it is quieter. Part of the rise near 8 kHz comes from the test rig, so compare pairs with each other there.</p></section>
+  <section><h3>Who measured them</h3><p>28 pairs were measured by <a href="https://audioamigo.squig.link/" target="_blank" rel="noopener">Audio Amigo</a>. The KZ EDX Pro, KZ ZS10 Pro and Sennheiser IE 200 come from <a href="https://squig.link/" target="_blank" rel="noopener">Super* Review</a>. Pairs with several nozzles or switches are shown in one setting.</p></section>
+  <section><h3>Fit comes first</h3><p>If the bass sounds thin, the tips are not sealing. Try every size in the box before you judge a pair or buy more tips. Tips change the sound far more than <a href="https://hifisoundgear.com/blogs/basics-and-beyond/which-iem-accessories-actually-improve-sound-tips-cables-dacs-tested" target="_blank" rel="noopener">a new cable does, says one IEM shop</a>, so there are no spare cables in the kit.</p></section>
+  <section><h3>Driver types</h3><p>Dynamic drivers are small speakers and usually do bass well. Balanced armatures are tiny and precise, and often handle vocals and treble. More drivers do not mean better sound: the ZS10 Pro has five and scores lowest.</p></section>
+  <section><h3>The Apple adapter and Android</h3><p>Android often holds Apple's adapter at <a href="https://medium.com/bedrock-reviews/usb-audio-player-pro-uapp-workaround-ca5b990e415d" target="_blank" rel="noopener">well under full volume</a>. It is fine on an iPhone or a computer. For an Android phone, choose another one.</p></section>
+</div></section>
+</main>
+
+<footer class="band"><p>Prices, stock and star ratings were read from amazon.de on 12 December 2026. They do not update by themselves and can differ a little by delivery country, so check the product page before you buy.</p><p>The Amazon links are plain links that earn nobody a commission. Product photos are from the Amazon listings. More reading: <a href="https://headphones.com/blogs/buying-guides/the-best-iems-under-100-end-of-2026-edition" target="_blank" rel="noopener">the best IEMs under $100, end of 2026</a>.</p></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), by=id=>IEMS.find(p=>p.id===id), amz=a=>`https://www.amazon.de/dp/${a}?language=en_GB`;
+const buy=(p,t)=>`<a class="btn" href="${amz(p.asin)}" target="_blank" rel="noopener" aria-label="${t}: ${p.name}">${t}</a>`;
+const pic=(p,c='')=>`<img class="${c}" src="img/${p.id}.jpg" alt="${p.name}" width="460" height="460" ${c?'':'loading="lazy"'}>`;
+const BOX={none:'No case in the box',pouch:'A soft pouch',case:'A case'};
+const GROUPS=[['adapter','USB-C adapter','Pick one, or none if your device has a headphone jack.'],['tips','Ear tips','Start with the tips in the box. Buy these only if none of them seal well.'],['case','Case',''],['extra','Extras','']];
+const PICKS=[['nimbus','Best buy at €50','The highest score of any pair under €100, and three nozzles to tune it.'],['elua','Save a little','Nearly as well reviewed. The treble is brighter and the box is bare.'],['cadenza2','For vocals','Natural voices, clean bass and smooth treble.'],['waner','Under €30','Warm, bassy fun, and it comes with a case.'],['castor','The KZ to get','The best reviewed of the three KZ pairs, with the most bass here.'],['explorer','Stretch past €100','The top score on this page: deep bass, smooth treble, light shells.']];
+
+let st={l:'nimbus',r:'waner',band:'mid',sound:'any',sort:'score',pair:'nimbus',kit:['d-jm6','c-zc02','x-clean']};
+try{const s=JSON.parse(localStorage.iem1||'{}');
+  for(const k of ['l','r','pair'])if(by(s[k]))st[k]=s[k];
+  if(BANDS[s.band])st.band=s.band;if(SOUNDS[s.sound])st.sound=s.sound;if(SORTS[s.sort])st.sort=s.sort;
+  if(Array.isArray(s.kit))st.kit=s.kit.filter(i=>KIT.some(k=>k.id===i))}catch{}
+const save=()=>{try{localStorage.iem1=JSON.stringify(st)}catch{}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* Chart. One fixed scale for every pair, so shapes stay comparable. */
+const all=IEMS.flatMap(p=>p.v), TOP=Math.max(...all)+1, LOW=Math.min(...all)-1, F0=Math.log(20), F1=Math.log(10000);
+const fx=(f,w)=>(Math.log(f)-F0)/(F1-F0)*w, fy=(d,h)=>(TOP-d)/(TOP-LOW)*h;
+const line=(v,w,h)=>v.map((d,i)=>(i?'L':'M')+fx(GRID[i],w).toFixed(1)+' '+fy(d,h).toFixed(1)).join('');
+const area=(v,w,h)=>line(v,w,h)+`L${w} ${fy(0,h).toFixed(1)}L0 ${fy(0,h).toFixed(1)}Z`;
+let now={l:by(st.l).v,r:by(st.r).v}, W=0, H=0, raf=0;
+const REG=[[20,60,'Deep bass','Deep'],[60,250,'Bass','Bass'],[250,4000,'Voices and instruments','Voices'],[4000,10000,'Treble','Treble']];
+function draw(){
+  const b=$('#chartbox'); W=b.clientWidth; H=b.clientHeight; if(!W)return;
+  const h=H-30, z=fy(0,h);
+  $('#chart').innerHTML=REG.map(([a,c,t,s],i)=>`${i?`<line x1="${fx(a,W)}" x2="${fx(a,W)}" y1="14" y2="${h}" stroke="var(--line)"/>`:''}<text x="${(fx(a,W)+fx(c,W))/2}" y="${H-6}" text-anchor="middle">${W<520?s:t}</text>`).join('')
+   +`<path class="mixL" d="${area(now.l,W,h)}" fill="var(--l)" fill-opacity=".42"/><path class="mixR" d="${area(now.r,W,h)}" fill="var(--r)" fill-opacity=".42"/>`
+   +`<line x1="0" x2="${W}" y1="${z}" y2="${z}" stroke="var(--ink)" stroke-width="1.5"/>`
+   +`<path d="${line(now.l,W,h)}" fill="none" stroke="var(--l)" stroke-width="2.5" stroke-linejoin="round"/><path d="${line(now.r,W,h)}" fill="none" stroke="var(--r)" stroke-width="2.5" stroke-linejoin="round"/>`
+   +`<text x="${W}" y="12" text-anchor="end">Louder than neutral</text><text x="${W}" y="${h-6}" text-anchor="end">Quieter than neutral</text><line id="cross" y1="0" y2="${h}" stroke="var(--ink)" visibility="hidden"/>`;
+}
+function morph(){
+  cancelAnimationFrame(raf); const to={l:by(st.l).v,r:by(st.r).v}, from=now, t0=performance.now();
+  if(calm.matches||document.hidden){now=to;return draw()}
+  const step=t=>{const k=Math.min(1,(t-t0)/380),e=1-(1-k)**3,mix=s=>from[s].map((a,i)=>a+(to[s][i]-a)*e);now=k<1?{l:mix('l'),r:mix('r')}:to;draw();if(k<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+const db=n=>(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(1)+' dB';
+function hover(e){
+  const x=Math.max(0,Math.min(W,e.clientX-$('#chart').getBoundingClientRect().left)), f=Math.exp(F0+x/W*(F1-F0));
+  let i=0;GRID.forEach((g,j)=>{if(Math.abs(Math.log(g/f))<Math.abs(Math.log(GRID[i]/f)))i=j});
+  const c=$('#cross'),t=$('#tip'),px=fx(GRID[i],W);c.setAttribute('x1',px);c.setAttribute('x2',px);c.setAttribute('visibility','visible');
+  t.hidden=false;t.innerHTML=`<b>${GRID[i]<1000?Math.round(GRID[i])+' Hz':(GRID[i]/1000).toFixed(1)+' kHz'}</b><br>Left ${db(by(st.l).v[i])}<br>Right ${db(by(st.r).v[i])}`;
+  t.style.left=Math.max(0,Math.min(W-t.offsetWidth,px<W/2?px+14:px-t.offsetWidth-14))+'px';
+}
+$('#chart').addEventListener('pointermove',hover);$('#chart').addEventListener('pointerdown',hover);
+$('#chart').addEventListener('pointerleave',()=>{$('#tip').hidden=true;$('#cross')?.setAttribute('visibility','hidden')});
+
+const options=id=>[['Under €30','u30'],['€30–50','mid'],['€50–75','up'],['€75 and up','top']].map(([t,b])=>`<optgroup label="${t}">${pick(b,'any','price').map(p=>`<option value="${p.id}"${p.id===id?' selected':''}>${p.name}, €${Math.round(p.price)}</option>`).join('')}</optgroup>`).join('');
+function ear(side,id){
+  const p=by(id), L=side==='l';
+  $(L?'#earL':'#earR').innerHTML=`<label>${L?'Left ear':'Right ear'}<select id="sel-${side}">${options(id)}</select></label>${pic(p,'shell')}<div class="facts"><p><span class="num">${euro(p.price)}</span><small>on 12 Dec</small></p><p><span class="num">${p.score.toFixed(1)}</span><small>${p.reviews} reviews</small></p></div>${buy(p,'See on Amazon')}<button type="button" data-kit="${p.id}">Build a kit</button>`;
+}
+const gap=(a,b,more,less)=>{const d=a-b;return Math.abs(d)<.8?null:d>0?more:less};
+function verdict(){
+  const a=by(st.l),b=by(st.r); if(a===b)return 'The same pair is in both ears. Choose another to compare.';
+  const w=[gap(a.bass,b.bass,'more bass','less bass'),gap(a.voc,b.voc,'more forward vocals','more laid-back vocals'),gap(a.tre,b.tre,'brighter treble','calmer treble')].filter(Boolean);
+  return w.length?`Next to the ${b.name}, the ${a.name} has ${w.join(w.length>2?', ':' and ').replace(/, ([^,]*)$/,' and $1')}.`:`The ${a.name} and the ${b.name} are tuned almost the same.`;
+}
+function versus(){
+  const a=by(st.l),b=by(st.r), bar=(t,k,max,f)=>`<div class="vs"><dt>${t}</dt>${[[a,'l'],[b,'r']].map(([p,c])=>`<dd class="bar"><i style="--c:var(--${c});width:${Math.max(1,p[k]/max*100)}%"></i><span class="num">${f(p)}</span></dd>`).join('')}</div>`;
+  const txt=(t,f)=>`<div class="vs"><dt>${t}</dt><dd>${f(a)}</dd><dd>${f(b)}</dd></div>`;
+  $('#vs').innerHTML=`<div class="vs names"><dt></dt><dd style="color:var(--l)">${a.name}</dd><dd style="color:var(--r)">${b.name}</dd></div>`
+   +bar('Review score','score',10,p=>p.score.toFixed(1))+bar('Price','price',105,p=>euro(p.price))+bar('Bass boost','bass',9,p=>db(p.bass))+bar('Treble boost','tre',8,p=>db(p.tre))
+   +txt('Sound',p=>p.say)+txt('Good',p=>p.good)+txt('Watch out',p=>p.bad)+txt('Carrying case',p=>BOX[p.box]||'Not confirmed')+txt('Drivers',p=>p.drivers)+txt('Amazon buyers',p=>`${p.stars.toFixed(1)} of 5 from ${p.ratings.toLocaleString('en')} ratings`);
+}
+const tag=(b,k,on)=>`<button type="button" data-v="${k}" aria-pressed="${on}">${b}</button>`;
+function list(){
+  const r=pick(st.band,st.sound,st.sort);
+  $('#count').textContent=r.length?`Showing ${r.length} of ${IEMS.length} pairs`:'No pair matches both choices. Try another price or sound.';
+  $('#list').innerHTML=r.map(p=>`<li class="row">${pic(p)}<div><h3>${p.name}</h3><span class="num price">${euro(p.price)}</span></div>
+   <svg class="shape" viewBox="0 0 150 58" preserveAspectRatio="none" role="img" aria-label="Bass ${db(p.bass)}, treble ${db(p.tre)}"><path d="${area(p.v,150,58)}" fill="var(--ink)" fill-opacity=".2"/><path d="${line(p.v,150,58)}" fill="none" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M0 ${fy(0,58)}H150" stroke="var(--line)" vector-effect="non-scaling-stroke"/></svg>
+   <p><span class="num score">${p.score.toFixed(1)}</span><small class="dim">${p.reviews} reviews</small></p>
+   <div class="words"><p>${p.say} ${p.good}</p><p class="dim">${p.bad}${p.box==='none'?' No case.':''}</p></div>
+   <div class="ears"><button type="button" class="L" data-l="${p.id}" aria-pressed="${st.l===p.id}" aria-label="Put ${p.name} in the left ear">Left</button><button type="button" class="R" data-r="${p.id}" aria-pressed="${st.r===p.id}" aria-label="Put ${p.name} in the right ear">Right</button>${buy(p,'Amazon')}</div></li>`).join('');
+}
+function bill(){
+  const p=by(st.pair), k=KIT.filter(x=>st.kit.includes(x.id)), s=total(st.pair,st.kit);
+  $('#kitpair').innerHTML=options(st.pair); $('#sum').textContent=euro(s);
+  $('#ship').textContent=s>=59?'Enough for free delivery on items sent by Amazon (from €59).':`${euro(59-s)} short of free delivery on items sent by Amazon.`;
+  $('#lines').innerHTML=[p,...k].map(x=>`<li><a href="${amz(x.asin)}" target="_blank" rel="noopener">${x.name}</a><span class="num">${euro(x.price)}</span></li>`).join('');
+  $('#n-case').textContent=p.box?`The ${p.name} comes with ${{none:'no case, so get one',pouch:'a soft pouch. A hard case protects better',case:'its own case, so you can skip this'}[p.box]}.`:`I could not confirm whether the ${p.name} comes with a case.`;
+  $('#n-tips').textContent=GROUPS[1][2]+(p.id==='zerored'?' The Zero:RED has an extra wide nozzle, so these may be a tight fit.':'');
+}
+$('#groups').innerHTML=GROUPS.map(([g,t,n])=>`<fieldset><legend>${t}</legend><p class="dim" id="n-${g}">${n}</p>${KIT.filter(k=>k.group===g).map(k=>`<label class="opt"><input type="checkbox" id="o-${k.id}" value="${k.id}" data-g="${g}"${st.kit.includes(k.id)?' checked':''}>${pic(k)}<span><b>${k.name}</b><small class="dim">${k.text} ${k.stars.toFixed(1)} of 5 from ${k.ratings.toLocaleString('en')} ratings.</small></span><span class="num">${euro(k.price)}</span></label>`).join('')}</fieldset>`).join('');
+$('#picklist').innerHTML=PICKS.map(([id,t,w])=>{const p=by(id);return `<li>${pic(p)}<h3>${t}</h3><p><b>${p.name}</b>, ${euro(p.price)}, scores ${p.score.toFixed(1)}</p><p class="dim">${w}</p><button type="button" data-l="${id}" data-top="1">Put in left ear</button></li>`}).join('');
+$('#band').insertAdjacentHTML('beforeend',[['All','all'],['Under €30','u30'],['€30–50','mid'],['€50–75','up'],['€75 and up','top']].map(([t,k])=>tag(t,k,st.band===k)).join(''));
+$('#sound').insertAdjacentHTML('beforeend',[['Any','any'],['Big bass','bass'],['Light bass','light'],['Smooth treble','smooth'],['Bright treble','clear']].map(([t,k])=>tag(t,k,st.sound===k)).join(''));
+$('#sort').value=st.sort;
+
+function ears(){ear('l',st.l);ear('r',st.r);$('#key').innerHTML=`<span style="--c:var(--l)">${by(st.l).name}</span><span style="--c:var(--r)">${by(st.r).name}</span>`;$('#verdict').textContent=verdict();versus();
+  for(const b of document.querySelectorAll('.ears button'))b.setAttribute('aria-pressed',String((b.dataset.l||b.dataset.r)===st[b.dataset.l?'l':'r']));save()}
+function put(side,id){st[side]=id;ears();morph()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return; const d=b.dataset;
+  if(d.l||d.r){put(d.l?'l':'r',d.l||d.r);if(d.top)$('#top').scrollIntoView()}
+  else if(d.kit){st.pair=d.kit;bill();save();$('#kit').scrollIntoView()}
+  else if(d.v){const g=b.parentElement;st[g.id]=d.v;for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));list();save()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='sel-l'||t.id==='sel-r'){put(t.id.slice(-1),t.value);$('#'+t.id).focus()}
+  else if(t.id==='sort'){st.sort=t.value;list();save()}
+  else if(t.id==='kitpair'){st.pair=t.value;bill();save()}
+  else if(t.dataset.g){ // one adapter, one tip pack and one case at a time; extras can stack
+    if(t.checked&&t.dataset.g!=='extra')for(const o of document.querySelectorAll(`[data-g=${t.dataset.g}]`))if(o!==t)o.checked=false;
+    st.kit=[...document.querySelectorAll('[data-g]:checked')].map(o=>o.value);bill();save()}
+});
+$('#copy').addEventListener('click',async()=>{
+  const x=[by(st.pair),...KIT.filter(k=>st.kit.includes(k.id))], b=$('#copy');
+  try{await navigator.clipboard.writeText(x.map(i=>`${i.name}, ${euro(i.price)}\n${amz(i.asin)}`).join('\n')+`\nTotal ${euro(total(st.pair,st.kit))}`);b.textContent='Copied'}catch{b.textContent='Copying was blocked. Use the links above.'}
+  setTimeout(()=>b.textContent='Copy list with links',2500);
+});
+ears();list();bill();draw();
+const ro=new ResizeObserver(draw);ro.observe($('#chartbox'));
+}
+</script>
+</body>
+</html>
